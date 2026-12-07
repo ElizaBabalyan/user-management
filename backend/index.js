@@ -1,9 +1,13 @@
+import cors from 'cors';
 import express from 'express';
 import pool from './db.js';
 import usersRouter from './routes/users.js';
 
 const app = express();
 const port = process.env.PORT || 3000;
+
+// In browsers, let only our React page read the API's answers.
+app.use(cors({ origin: 'http://localhost:5173' }));
 
 // Read JSON data that visitors send to us.
 app.use(express.json());

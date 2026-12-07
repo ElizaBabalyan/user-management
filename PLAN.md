@@ -30,8 +30,8 @@ One at a time. After each step I explain it, you test it, and I wait for "next".
 ### Part 2: Frontend
 | # | What we do | Files | Why now | How you test it |
 |---|---|---|---|---|
-| 9 | Create the React app | `frontend/` (made by Vite), `frontend/vite.config.js` | The API is ready to use | The start page opens |
-| 10 | User list with a "Show inactive" checkbox | `frontend/src/api.js`, `App.jsx`, `UserList.jsx` | Reading is the easiest start | See your users; tick the box |
+| 9 | Create the React app. Vite always uses port 5173 (`strictPort`), with no proxy | `frontend/` (made by Vite), `frontend/vite.config.js` | The API is ready to use | The start page opens |
+| 10 | User list with a "Show inactive" checkbox. React calls `http://localhost:3000/api` directly | `frontend/src/api.js`, `App.jsx`, `UserList.jsx` | Reading is the easiest start | See your users; tick the box |
 | 11 | View one user | `UserDetails.jsx`, `App.jsx` | Opens from the list | Click a user |
 | 12 | Create form | `UserForm.jsx`, `App.jsx` | First time the page sends data | Add a user; try a used email |
 | 13 | Edit form | `UserForm.jsx`, `App.jsx` | Reuses the create form | Change a name |
@@ -66,6 +66,7 @@ Error answers: `400` = bad input, `404` = user not found, `409` = email already 
 ## Libraries (I will ask again before installing)
 - `express`: runs the API (step 3)
 - `pg`: talks to PostgreSQL (step 4)
+- `cors`: lets only the page at `http://localhost:5173` read the API's answers in a browser (before step 9)
 - `react`, `react-dom` and `vite` with its React plugin: the page (step 9)
 
 ## Final test
