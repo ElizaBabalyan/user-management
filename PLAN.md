@@ -41,7 +41,7 @@ One at a time. After each step I explain it, you test it, and I wait for "next".
 ### Part 3: Automated tests
 | # | What we do | Files | Why now | How you test it |
 |---|---|---|---|---|
-| 16 | Automated tests for the API, using Node's built-in test tool and a separate test database, so your real users are safe | `backend/tests/users.test.js`, `backend/package.json` (and a small split of `backend/index.js` so tests can start the API) | The API is finished, so the tests can check all of it | Run `npm test` in `backend`; all tests pass |
+| 16 | **Skipped, because this is a learning project.** Automated tests for the API, using Node's built-in test tool and a separate test database, so your real users are safe | `backend/tests/users.test.js`, `backend/package.json` (and a small split of `backend/index.js` so tests can start the API) | The API is finished, so the tests can check all of it | Run `npm test` in `backend`; all tests pass |
 
 ## The API
 | Action | Request |
