@@ -1,5 +1,5 @@
 // Show the users in a table.
-export default function UserList({ users }) {
+export default function UserList({ users, onView }) {
   if (users.length === 0) {
     return <p>No users found.</p>;
   }
@@ -14,6 +14,7 @@ export default function UserList({ users }) {
           <th>Role</th>
           <th>Status</th>
           <th>Created</th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -25,6 +26,9 @@ export default function UserList({ users }) {
             <td>{user.role}</td>
             <td>{user.status}</td>
             <td>{new Date(user.createdAt).toLocaleDateString()}</td>
+            <td>
+              <button type="button" onClick={() => onView(user.id)}>View</button>
+            </td>
           </tr>
         ))}
       </tbody>

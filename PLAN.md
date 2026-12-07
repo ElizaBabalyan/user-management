@@ -34,7 +34,7 @@ One at a time. After each step I explain it, you test it, and I wait for "next".
 | 10 | User list with a "Show inactive" checkbox. React calls `http://localhost:3000/api` directly | `frontend/src/api.js`, `App.jsx`, `UserList.jsx` | Reading is the easiest start | See your users; tick the box |
 | 11 | View one user | `UserDetails.jsx`, `App.jsx` | Opens from the list | Click a user |
 | 12 | Create form | `UserForm.jsx`, `App.jsx` | First time the page sends data | Add a user; try a used email |
-| 13 | Edit form | `UserForm.jsx`, `App.jsx` | Reuses the create form | Change a name |
+| 13 | Edit form, with a Status field (the create form has none) | `UserForm.jsx`, `App.jsx` | Reuses the create form | Change a name |
 | 14 | Delete (asks "Are you sure?") and Activate buttons | `UserList.jsx`, `App.jsx` | Needs the list | Delete, then activate |
 | 15 | Simple styling and a full test | `frontend/src/App.css`, `README.md` | Make it work first, then make it nice | The final test below |
 
@@ -56,7 +56,7 @@ One at a time. After each step I explain it, you test it, and I wait for "next".
 Error answers: `400` = bad input, `404` = user not found, `409` = email already used.
 
 ## Small choices I made (tell me if you disagree)
-- A new user starts as **pending** unless you choose **active**.
+- A new user always starts as **pending**. The API enforces this. You can change the status later, in the edit form.
 - Emails are saved in small letters, so `Ann@x.com` and `ann@x.com` count as the same.
 - An inactive user **keeps their email**. To reuse it, make that user active again.
 - The database sets the created date, and nobody can edit it.

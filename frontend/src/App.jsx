@@ -1,13 +1,19 @@
 import { useEffect, useState } from 'react';
-import { getUsers } from './api.js';
+import { createUser, getUsers } from './api.js';
+import UserDetails from './UserDetails.jsx';
+import UserForm from './UserForm.jsx';
 import UserList from './UserList.jsx';
 
 export default function App() {
   const [users, setUsers] = useState(null); // null means "not loaded yet"
   const [showInactive, setShowInactive] = useState(false);
   const [error, setError] = useState('');
+  const [selectedUserId, setSelectedUserId] = useState(null); // null means "show the list"
+  const [isCreating, setIsCreating] = useState(false); // true means "show the new user form"
+  const [reloadCount, setReloadCount] = useState(0); // add 1 to load the list again
 
-  // Load the users when the page opens, and when the checkbox changes.
+  // Load the users when the page opens, when the checkbox changes,
+  // and after a user is saved.
   useEffect(() => {
     let cancelled = false;
 
@@ -29,15 +35,42 @@ export default function App() {
 
     loadUsers();
 
-    // If the checkbox changes again, ignore the old answer.
+    // If we need to load the list again, ignore the old answer.
     return () => {
       cancelled = true;
     };
-  }, [showInactive]);
+  }, [showInactive, reloadCount]);
+
+  // Save a new user, then close the form and load the list again.
+  async function handleCreate(user) {
+    await createUser(user);
+    setIsCreating(false);
+    setReloadCount((count) => count + 1);
+  }
+
+  if (isCreating) {
+    return (
+      <main>
+        <h1>User management</h1>
+        <UserForm onSave={handleCreate} onCancel={() => setIsCreating(false)} />
+      </main>
+    );
+  }
+
+  if (selectedUserId !== null) {
+    return (
+      <main>
+        <h1>User management</h1>
+        <UserDetails userId={selectedUserId} onBack={() => setSelectedUserId(null)} />
+      </main>
+    );
+  }
 
   return (
     <main>
       <h1>User management</h1>
+
+      <button type="button" onClick={() => setIsCreating(true)}>New user</button>
 
       <label>
         <input
@@ -50,7 +83,7 @@ export default function App() {
 
       {error && <p role="alert">{error}</p>}
       {!error && users === null && <p>Loading...</p>}
-      {users !== null && <UserList users={users} />}
+      {users !== null && <UserList users={users} onView={setSelectedUserId} />}
     </main>
   );
 }

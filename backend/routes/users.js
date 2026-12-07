@@ -64,8 +64,8 @@ router.get('/:id', async (req, res) => {
 
 // Create a user.
 router.post('/', async (req, res) => {
-  // If no status was sent, use 'pending'.
-  const { user, errors } = validateUser({ status: 'pending', ...req.body }, ['active', 'pending']);
+  // Every new user starts as 'pending'. If another status was sent, it is ignored.
+  const { user, errors } = validateUser({ ...req.body, status: 'pending' }, ['pending']);
 
   if (Object.keys(errors).length > 0) {
     return res.status(400).json({ errors });
