@@ -1,5 +1,5 @@
 // Show the users in a table.
-export default function UserList({ users, onView, onEdit }) {
+export default function UserList({ users, onView, onEdit, onDelete, onActivate }) {
   if (users.length === 0) {
     return <p>No users found.</p>;
   }
@@ -29,6 +29,11 @@ export default function UserList({ users, onView, onEdit }) {
             <td>
               <button type="button" onClick={() => onView(user.id)}>View</button>
               <button type="button" onClick={() => onEdit(user)}>Edit</button>
+              {user.status === 'inactive' ? (
+                <button type="button" onClick={() => onActivate(user)}>Activate</button>
+              ) : (
+                <button type="button" onClick={() => onDelete(user)}>Delete</button>
+              )}
             </td>
           </tr>
         ))}

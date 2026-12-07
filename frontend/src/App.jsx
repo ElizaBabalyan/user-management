@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { createUser, getUsers, updateUser } from './api.js';
+import { createUser, deleteUser, getUsers, updateUser } from './api.js';
 import UserDetails from './UserDetails.jsx';
 import UserForm from './UserForm.jsx';
 import UserList from './UserList.jsx';
@@ -56,6 +56,31 @@ export default function App() {
     setReloadCount((count) => count + 1);
   }
 
+  // Ask first, then delete the user (make inactive) and load the list again.
+  async function handleDelete(user) {
+    if (!window.confirm(`Are you sure you want to delete ${user.firstName} ${user.lastName}?`)) {
+      return;
+    }
+    try {
+      await deleteUser(user.id);
+      setReloadCount((count) => count + 1);
+    } catch (err) {
+      console.error(err);
+      setError('Could not delete the user. Please try again.');
+    }
+  }
+
+  // Make an inactive user active again and load the list again.
+  async function handleActivate(user) {
+    try {
+      await updateUser(user.id, { ...user, status: 'active' });
+      setReloadCount((count) => count + 1);
+    } catch (err) {
+      console.error(err);
+      setError('Could not activate the user. Please try again.');
+    }
+  }
+
   if (editingUser !== null) {
     return (
       <main>
@@ -100,7 +125,15 @@ export default function App() {
 
       {error && <p role="alert">{error}</p>}
       {!error && users === null && <p>Loading...</p>}
-      {users !== null && <UserList users={users} onView={setSelectedUserId} onEdit={setEditingUser} />}
+      {users !== null && (
+        <UserList
+          users={users}
+          onView={setSelectedUserId}
+          onEdit={setEditingUser}
+          onDelete={handleDelete}
+          onActivate={handleActivate}
+        />
+      )}
     </main>
   );
 }

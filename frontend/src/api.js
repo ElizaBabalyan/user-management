@@ -19,6 +19,14 @@ export function updateUser(id, user) {
   return sendUser('PUT', `${API_URL}/users/${id}`, user);
 }
 
+// Ask the API to delete a user. The API makes the user inactive.
+export async function deleteUser(id) {
+  const response = await fetch(`${API_URL}/users/${id}`, { method: 'DELETE' });
+  if (!response.ok) {
+    throw new Error(`The API answered with code ${response.status}.`);
+  }
+}
+
 // Used by createUser and updateUser.
 async function sendUser(method, url, user) {
   const response = await fetch(url, {
