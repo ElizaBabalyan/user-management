@@ -1,0 +1,89 @@
+/* The whole page */
+body {
+  margin: 0;
+  background: #f3f4f6;
+  color: #1f2937;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  max-width: 1000px;
+  margin: 32px auto;
+  padding: 24px;
+  background: white;
+  border-radius: 8px;
+  overflow-x: auto; /* on a small screen, scroll a wide table sideways */
+}
+
+h1 {
+  margin-top: 0;
+}
+
+/* Buttons */
+button {
+  margin: 2px 8px 2px 0;
+  padding: 6px 12px;
+  border: 1px solid #9ca3af;
+  border-radius: 4px;
+  background: white;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e5e7eb;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* The user list */
+table {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+/* The form */
+form label {
+  display: block;
+  max-width: 400px;
+  margin-bottom: 12px;
+}
+
+form input,
+form select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid #9ca3af;
+  border-radius: 4px;
+  font: inherit;
+}
+
+/* User details */
+dt {
+  font-weight: bold;
+}
+
+dd {
+  margin: 0 0 12px;
+}
+
+/* Error messages */
+[role='alert'] {
+  margin: 8px 0;
+  color: #b91c1c;
+}

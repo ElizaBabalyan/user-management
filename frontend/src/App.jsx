@@ -3,6 +3,7 @@ import { createUser, deleteUser, getUsers, updateUser } from './api.js';
 import UserDetails from './UserDetails.jsx';
 import UserForm from './UserForm.jsx';
 import UserList from './UserList.jsx';
+import './App.css';
 
 export default function App() {
   const [users, setUsers] = useState(null); // null means "not loaded yet"
