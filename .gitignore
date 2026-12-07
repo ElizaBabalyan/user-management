@@ -1,0 +1,13 @@
+# Secrets (the database password)
+.env
+.env.*
+!.env.example
+
+# Installed libraries (npm can download them again)
+node_modules/
+
+# Files built from our code
+dist/
+
+# Personal Claude Code settings
+.claude/settings.local.json
