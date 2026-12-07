@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { createUser, getUsers } from './api.js';
+import { createUser, getUsers, updateUser } from './api.js';
 import UserDetails from './UserDetails.jsx';
 import UserForm from './UserForm.jsx';
 import UserList from './UserList.jsx';
@@ -10,7 +10,8 @@ export default function App() {
   const [error, setError] = useState('');
   const [selectedUserId, setSelectedUserId] = useState(null); // null means "show the list"
   const [isCreating, setIsCreating] = useState(false); // true means "show the new user form"
-  const [reloadCount, setReloadCount] = useState(0); // add 1 to load the list again
+  const [editingUser, setEditingUser] = useState(null); // null means "not editing"
+  const [reloadCount,setReloadCount] = useState(0); // add 1 to load the list again
 
   // Load the users when the page opens, when the checkbox changes,
   // and after a user is saved.
@@ -48,6 +49,22 @@ export default function App() {
     setReloadCount((count) => count + 1);
   }
 
+  // Save the changes to a user, then close the form and load the list again.
+  async function handleEdit(user) {
+    await updateUser(editingUser.id, user);
+    setEditingUser(null);
+    setReloadCount((count) => count + 1);
+  }
+
+  if (editingUser !== null) {
+    return (
+      <main>
+        <h1>User management</h1>
+        <UserForm user={editingUser} onSave={handleEdit} onCancel={() => setEditingUser(null)} />
+      </main>
+    );
+  }
+
   if (isCreating) {
     return (
       <main>
@@ -83,7 +100,7 @@ export default function App() {
 
       {error && <p role="alert">{error}</p>}
       {!error && users === null && <p>Loading...</p>}
-      {users !== null && <UserList users={users} onView={setSelectedUserId} />}
+      {users !== null && <UserList users={users} onView={setSelectedUserId} onEdit={setEditingUser} />}
     </main>
   );
 }

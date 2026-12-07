@@ -10,9 +10,19 @@ export async function getUsers(includeInactive) {
 }
 
 // Send a new user to the API.
-export async function createUser(user) {
-  const response = await fetch(`${API_URL}/users`, {
-    method: 'POST',
+export function createUser(user) {
+  return sendUser('POST', `${API_URL}/users`, user);
+}
+
+// Send an edited user to the API.
+export function updateUser(id, user) {
+  return sendUser('PUT', `${API_URL}/users/${id}`, user);
+}
+
+// Used by createUser and updateUser.
+async function sendUser(method, url, user) {
+  const response = await fetch(url, {
+    method,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(user),
   });

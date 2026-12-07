@@ -19,9 +19,9 @@ function Field({ label, error, children }) {
   );
 }
 
-// A form for a new user.
-export default function UserForm({ onSave, onCancel }) {
-  const [values, setValues] = useState(EMPTY_USER);
+// A form to edit a user. If no user is given, it is a form for a new user.
+export default function UserForm({ user, onSave, onCancel }) {
+  const [values, setValues] = useState(user ?? EMPTY_USER);
   const [fieldErrors, setFieldErrors] = useState({});
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
@@ -51,7 +51,7 @@ export default function UserForm({ onSave, onCancel }) {
 
   return (
     <form onSubmit={handleSubmit} noValidate>
-      <h2>New user</h2>
+      <h2>{user ? 'Edit user' : 'New user'}</h2>
 
       {error && <p role="alert">{error}</p>}
 
@@ -74,6 +74,16 @@ export default function UserForm({ onSave, onCancel }) {
           <option value="graduate">graduate</option>
         </select>
       </Field>
+
+      {user && (
+        <Field label="Status" error={fieldErrors.status}>
+          <select name="status" value={values.status} onChange={handleChange}>
+            <option value="active">active</option>
+            <option value="pending">pending</option>
+            <option value="inactive">inactive</option>
+          </select>
+        </Field>
+      )}
 
       <button type="submit" disabled={saving}>Save</button>
       <button type="button" onClick={onCancel} disabled={saving}>Cancel</button>
